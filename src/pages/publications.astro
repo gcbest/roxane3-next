@@ -3,23 +3,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import PublicationList from "../components/PublicationList.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import { publications } from "../data/site.js";
+import { pageCopy, publications } from "../data/site.js";
+
+const { hero, intro } = pageCopy.publications;
 ---
 
 <BaseLayout>
-  <Hero
-    variant="page"
-    eyebrow="Publications"
-    title="Research"
-    subtitle="Selected articles on organisational change, psychosocial risk, participation, recovery, presenteeism, and work culture."
-  />
+  <Hero variant="page" eyebrow={hero.eyebrow} title={hero.title} subtitle={hero.subtitle} />
 
   <section class="section">
-    <SectionHeader
-      eyebrow="Articles"
-      title="Selected publications"
-      lead="Open an article summary, then follow the link to read the full report."
-    />
+    <SectionHeader eyebrow={intro.eyebrow} title={intro.title} lead={intro.lead} />
     <PublicationList publications={publications} />
   </section>
 </BaseLayout>

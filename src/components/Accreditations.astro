@@ -1,18 +1,20 @@
-<aside class="accreditations" aria-label="Professional accreditations">
-  <img
-    src="/assets/images/chartered_psychologist_logo.webp"
-    alt="Chartered Psychologist"
-    width="318"
-    height="110"
-    loading="lazy"
-    decoding="async"
-  />
-  <img
-    src="/assets/images/hpc-reg-logo.webp"
-    alt="Health and Care Professions Council registered"
-    width="144"
-    height="144"
-    loading="lazy"
-    decoding="async"
-  />
-</aside>
+---
+import { accreditations } from "../data/site.js";
+---
+
+<ul class="accreditations" aria-label="Professional accreditations">
+  {accreditations.map((credential) => (
+    <li class="accreditation">
+      <img
+        src={credential.logo}
+        alt=""
+        width={credential.logoWidth}
+        height={credential.logoHeight}
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="accreditation-name">{credential.shortName ?? credential.name}</p>
+      <p class="accreditation-issuer">{credential.issuer}</p>
+    </li>
+  ))}
+</ul>

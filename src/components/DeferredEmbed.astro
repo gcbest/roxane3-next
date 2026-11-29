@@ -2,7 +2,10 @@
 const {
   src,
   title,
+  subtitle,
   buttonLabel,
+  externalHref,
+  externalLabel,
   variant = "video",
   allow = "",
   allowFullscreen = false,
@@ -18,14 +21,22 @@ const {
   data-allow-fullscreen={allowFullscreen ? "true" : undefined}
 >
   <div class="embed-facade-content">
-    <p>{title}</p>
+    <p class="embed-facade-title">{title}</p>
+    {subtitle && <p class="embed-facade-subtitle">{subtitle}</p>}
     <button class="button button-secondary" type="button" data-load-embed>
       <span aria-hidden="true">{variant === "video" ? "▶" : "⌖"}</span>
-      {buttonLabel}
+      {buttonLabel}<span class="visually-hidden">: {title}</span>
     </button>
-    <noscript>
-      <a href={src} rel="noreferrer">Open {title}</a>
-    </noscript>
+    {externalHref && (
+      <a class="embed-facade-link" href={externalHref} target="_blank" rel="noopener noreferrer">
+        {externalLabel}<span class="visually-hidden">: {title} (opens in a new tab)</span>
+      </a>
+    )}
+    {!externalHref && (
+      <noscript>
+        <a class="embed-facade-link" href={src} rel="noreferrer">Open {title}</a>
+      </noscript>
+    )}
   </div>
 </div>
 
@@ -48,6 +59,7 @@ const {
         if (container.dataset.allowFullscreen === "true") iframe.allowFullscreen = true;
 
         iframe.addEventListener("load", () => iframe.focus(), { once: true });
+        container.classList.add("is-loaded");
         container.replaceChildren(iframe);
       },
       { once: true },

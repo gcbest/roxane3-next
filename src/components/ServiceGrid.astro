@@ -5,7 +5,7 @@ const visibleServices = limit ? services.slice(0, limit) : services;
 
 <div class="service-list">
   {visibleServices.map((service, index) => (
-    <article class="service-row">
+    <article class="service-row" id={service.slug}>
       <span class="service-num" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       <h3>{service.title}</h3>
       <p>{service.description}</p>

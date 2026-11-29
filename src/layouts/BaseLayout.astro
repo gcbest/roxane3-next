@@ -5,6 +5,7 @@ import {
   absoluteUrl,
   defaultSeoImage,
   getBreadcrumbSchema,
+  getFounderSchema,
   getOrganizationSchema,
   getPageMeta,
   getPageSpecificSchemas,
@@ -28,6 +29,7 @@ const canonicalUrl = absoluteUrl(inferredMeta.path);
 const imageUrl = absoluteUrl(image);
 const schemaGraph = [
   getOrganizationSchema(),
+  getFounderSchema(),
   getWebsiteSchema(),
   getWebPageSchema({ ...inferredMeta, title, description }),
   getBreadcrumbSchema(inferredMeta),
@@ -70,7 +72,9 @@ const schemaGraph = [
     <link rel="icon" href="/assets/images/favicon-32x32.png" sizes="32x32" />
     <link rel="icon" href="/assets/images/favicon-16x16.png" sizes="16x16" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    <link rel="alternate" type="text/markdown" href={inferredMeta.markdownPath} title="Markdown version of this page" />
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLMs.txt" />
+    <link rel="alternate" type="text/markdown" href="/llms-full.txt" title="Full site content (LLMs-full.txt)" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
     <meta property="og:site_name" content="Practical Psychology Consultancy Ltd" />

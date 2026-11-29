@@ -4,18 +4,33 @@ const { resources } = Astro.props;
 
 <div class="resource-list">
   {resources.map((group) => (
-    <section class="resource-group">
-      <h2>{group.category}</h2>
+    <section class="resource-group" aria-labelledby={`resource-group-${group.category.toLowerCase().replace(/\s+/g, "-")}`}>
+      <h2 id={`resource-group-${group.category.toLowerCase().replace(/\s+/g, "-")}`}>{group.category}</h2>
       <div>
         {group.items.map((item) => (
-          <a class="download-link" href={item.url} download>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-              <path d="M14 3v5h5M9 13h6M9 17h4" />
-            </svg>
-            <span>{item.title}</span>
-            <strong class="file-tag">PDF</strong>
-          </a>
+          <article class="resource-card" id={item.slug} aria-labelledby={`${item.slug}-title`}>
+            <div class="resource-card-head">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 17h4" />
+              </svg>
+              <h3 id={`${item.slug}-title`}>{item.title}</h3>
+            </div>
+            <p class="resource-summary">{item.summary}</p>
+            <p class="resource-covers">
+              <span>Covers</span>
+              {item.sections.map((section) => section.heading).join(" · ")}
+            </p>
+            <div class="resource-actions">
+              <a class="resource-download" href={item.url} download>
+                Download PDF<span class="visually-hidden">: {item.title}</span>
+                <span class="file-tag" aria-hidden="true">PDF</span>
+              </a>
+              <a class="resource-text-link" href={item.markdownUrl} type="text/markdown">
+                Read as text<span class="visually-hidden">: {item.title}</span> (Markdown)
+              </a>
+            </div>
+          </article>
         ))}
       </div>
     </section>

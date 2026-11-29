@@ -1,7 +1,9 @@
 import { allResources } from "../data/site.js";
 import { absoluteUrl, pageMetadata } from "../data/seo.js";
 
-const DEFAULT_LASTMOD = "2026-06-02";
+const DEFAULT_LASTMOD = "2026-11-27";
+// The PDF files themselves have not changed since the previous sitemap.
+const PDF_LASTMOD = "2026-06-02";
 
 function escapeXml(value) {
   return value
@@ -32,16 +34,16 @@ export function GET() {
     })),
     ...allResources.map((resource) => ({
       loc: absoluteUrl(resource.url),
-      lastmod: resource.lastmod ?? DEFAULT_LASTMOD,
+      lastmod: resource.lastmod ?? PDF_LASTMOD,
       changefreq: "yearly",
       priority: "0.4",
     })),
-    {
-      loc: absoluteUrl("/llms.txt"),
+    ...["/llms.txt", "/llms-full.txt"].map((path) => ({
+      loc: absoluteUrl(path),
       lastmod: DEFAULT_LASTMOD,
       changefreq: "monthly",
       priority: "0.3",
-    },
+    })),
   ];
 
   const body = [

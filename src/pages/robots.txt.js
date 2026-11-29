@@ -7,6 +7,8 @@ export function GET() {
     "",
     `Sitemap: ${absoluteUrl("/sitemap.xml")}`,
     `# AI-readable site guide: ${absoluteUrl("/llms.txt")}`,
+    `# Full site content as Markdown: ${absoluteUrl("/llms-full.txt")}`,
+    "# Each page is also available as Markdown (e.g. /about.md) or via Accept: text/markdown.",
     "",
   ].join("\n");
 

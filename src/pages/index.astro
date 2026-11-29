@@ -4,7 +4,9 @@ import Accreditations from "../components/Accreditations.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import ServiceGrid from "../components/ServiceGrid.astro";
-import { homeCopy, resources, services } from "../data/site.js";
+import { allResources, homeCopy, pageCopy, services } from "../data/site.js";
+
+const copy = pageCopy.home;
 ---
 
 <BaseLayout>
@@ -13,11 +15,7 @@ import { homeCopy, resources, services } from "../data/site.js";
   <section class="section">
     <div class="content-split">
       <div>
-        <SectionHeader
-          eyebrow="Evidence-led support"
-          title="Focused solutions for healthier organisations"
-          lead="Support for organisations, teams, and individuals, shaped around the realities of your workplace."
-        />
+        <SectionHeader eyebrow={copy.intro.eyebrow} title={copy.intro.title} lead={copy.intro.lead} />
         <figure class="split-figure">
           <picture>
             <source
@@ -43,11 +41,7 @@ import { homeCopy, resources, services } from "../data/site.js";
   </section>
 
   <section class="section section-muted">
-    <SectionHeader
-      eyebrow="Services"
-      title="Practical help for complex workplace needs"
-      lead="Programmes and consultancy shaped around evidence, worker well-being, and organisational effectiveness."
-    />
+    <SectionHeader eyebrow={copy.services.eyebrow} title={copy.services.title} lead={copy.services.lead} />
     <ServiceGrid services={services} limit={3} />
     <div class="section-action">
       <a class="button button-primary" href="/services/">View All Services</a>
@@ -57,11 +51,11 @@ import { homeCopy, resources, services } from "../data/site.js";
   <section class="section">
     <div class="highlight-band">
       <div>
-        <p class="eyebrow">Resources</p>
-        <h2>Short guides for leadership, mental health, and coaching</h2>
+        <p class="eyebrow">{copy.resources.eyebrow}</p>
+        <h2>{copy.resources.title}</h2>
       </div>
       <div class="mini-resource-list">
-        {resources.flatMap((group) => group.items).map((resource) => (
+        {allResources.map((resource) => (
           <a href={resource.url} download>
             <span>{resource.title}</span>
             <span class="file-tag">PDF</span>
@@ -73,9 +67,9 @@ import { homeCopy, resources, services } from "../data/site.js";
 
   <section class="section accreditation-section">
     <SectionHeader
-      eyebrow="Professional standing"
-      title="Experienced and regulated psychologists"
-      lead="The consultancy combines psychology, organisational development, research, and evidence-based practice."
+      eyebrow={copy.accreditations.eyebrow}
+      title={copy.accreditations.title}
+      lead={copy.accreditations.lead}
     />
     <Accreditations />
   </section>

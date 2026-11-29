@@ -3,43 +3,58 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import DeferredEmbed from "../components/DeferredEmbed.astro";
 import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
-import { site } from "../data/site.js";
+import { pageCopy, services, site } from "../data/site.js";
+
+const { hero, intro } = pageCopy.contact;
 ---
 
 <BaseLayout>
-  <Hero
-    variant="page"
-    eyebrow="Contact"
-    title="Start a focused conversation"
-    subtitle="Tell us what is happening in your organisation and what you would like to improve."
-  />
+  <Hero variant="page" eyebrow={hero.eyebrow} title={hero.title} subtitle={hero.subtitle} />
 
   <section class="section">
-    <SectionHeader
-      eyebrow="Get in touch"
-      title="Contact Practical Psychology Consultancy"
-      lead="Use the form, call directly, or contact us by email."
-    />
+    <SectionHeader eyebrow={intro.eyebrow} title={intro.title} lead={intro.lead} />
 
     <div class="contact-grid">
-      <section class="contact-panel">
-        <h2>Office</h2>
+      <section class="contact-panel" aria-labelledby="office-heading">
+        <h2 id="office-heading">Office</h2>
         <address>
           {site.address.map((line) => <span>{line}</span>)}
           <a href={site.phoneHref}>{site.phoneDisplay}</a>
           <a href={`mailto:${site.email}`}>{site.email}</a>
+          <a href={site.mapUrl} target="_blank" rel="noopener noreferrer">
+            Open in Google Maps<span class="visually-hidden"> (opens in a new tab)</span>
+          </a>
         </address>
       </section>
 
-      <form class="contact-form" action="https://formspree.io/mwpqbpgy" method="POST">
-        <label>
-          <span>Your Email</span>
-          <input type="email" name="_replyto" autocomplete="email" required />
-        </label>
-        <label>
-          <span>Your Message</span>
-          <textarea name="message" rows="6" required></textarea>
-        </label>
+      <form class="contact-form" action={site.formAction} method="POST" aria-labelledby="contact-form-heading">
+        <h2 id="contact-form-heading" class="visually-hidden">Send us a message</h2>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">Your Name <span class="field-optional">(optional)</span></label>
+            <input id="contact-name" type="text" name="name" autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="contact-organisation">Organisation <span class="field-optional">(optional)</span></label>
+            <input id="contact-organisation" type="text" name="organisation" autocomplete="organization" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="contact-email">Your Email</label>
+          <input id="contact-email" type="email" name="_replyto" autocomplete="email" required />
+        </div>
+        <div class="form-field">
+          <label for="contact-service">Service of interest <span class="field-optional">(optional)</span></label>
+          <select id="contact-service" name="service">
+            <option value="">Select a service</option>
+            {services.map((service) => <option value={service.title}>{service.title}</option>)}
+            <option value="Something else">Something else</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contact-message">Your Message</label>
+          <textarea id="contact-message" name="message" rows="6" required></textarea>
+        </div>
         <button class="button button-primary" type="submit">Send Message</button>
       </form>
     </div>
@@ -48,8 +63,11 @@ import { site } from "../data/site.js";
       <DeferredEmbed
         variant="map"
         title="Practical Psychology Consultancy office location"
-        src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d271282.3763832949!2d-0.4930899966785164!3d53.691438506886456!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0xd6ecb5fb58ceecf!2sThe%20Craven%20Park%20Training%20and%20Enterprise%20Centre!5e0!3m2!1sen!2sus!4v1666449379423!5m2!1sen!2sus"
+        subtitle={site.address.join(", ")}
+        src={site.mapEmbedUrl}
         buttonLabel="Load interactive map"
+        externalHref={site.mapUrl}
+        externalLabel="Open in Google Maps"
       />
     </div>
   </section>

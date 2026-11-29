@@ -3,13 +3,14 @@ const { publications } = Astro.props;
 ---
 
 <div class="publication-list">
-  {publications.map((publication, index) => (
-    <details class="publication-item" open={index === 0}>
-      <summary>
-        <span>{publication.title}</span>
-      </summary>
+  {publications.map((publication) => (
+    <article class="publication-item" id={publication.slug} aria-labelledby={`${publication.slug}-title`}>
+      <h3 id={`${publication.slug}-title`}>{publication.title}</h3>
+      <p class="publication-source">{publication.source}</p>
       <p>{publication.description}</p>
-      <a href={publication.url} target="_blank" rel="noopener noreferrer">Read the report</a>
-    </details>
+      <a href={publication.url} target="_blank" rel="noopener noreferrer">
+        Read the full article on OSHwiki<span class="visually-hidden">: {publication.title} (opens in a new tab)</span>
+      </a>
+    </article>
   ))}
 </div>

@@ -5,3 +5,128 @@
 [build.environment]
   NETLIFY_NEXT_PLUGIN_SKIP = "true"
   NODE_VERSION = "22.12.0"
+
+# Content negotiation: `Accept: text/markdown` on a page route returns its
+# Markdown mirror (see netlify/edge-functions/markdown-negotiation.js).
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/about"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/about/"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/services"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/services/"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/resources"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/resources/"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/publications"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/publications/"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/contact"
+
+[[edge_functions]]
+  function = "markdown-negotiation"
+  path = "/contact/"
+
+# Serve the AI-readable text and Markdown mirrors as Markdown.
+[[headers]]
+  for = "/llms.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/llm.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/llms-full.txt"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/index.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/about.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/services.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/resources.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/publications.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/contact.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/resources/5-tips-personal-leadership.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/resources/work-stressors-exploring-solutions.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/resources/six-coaching-outcomes.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
+
+[[headers]]
+  for = "/resources/assess-work-effectiveness.md"
+  [headers.values]
+    Content-Type = "text/markdown; charset=utf-8"
+    X-Content-Type-Options = "nosniff"
